@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "512284402458",
+    "firebase_url": "https://fast-note-app-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "fast-note-app",
+    "storage_bucket": "fast-note-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:512284402458:android:81ef7dce35d281d12f82a3",
+        "android_client_info": {
+          "package_name": "com.fastnote.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGY4hLvSWGg1EjmrMtKYsF7NClVeAJNyA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

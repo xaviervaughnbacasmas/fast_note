@@ -1,0 +1,19 @@
+<resources>
+    <!-- Base application theme. -->
+    <style name="Base.Theme.FastNote" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Material 3 Color Palette -->
+        <item name="colorPrimary">#4F46E5</item> <!-- Indigo -->
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#EEF2FF</item>
+        <item name="colorOnPrimaryContainer">#1E1B4B</item>
+
+        <item name="colorSecondary">#F59E0B</item> <!-- Amber -->
+        <item name="colorOnSecondary">#000000</item>
+
+        <item name="android:statusBarColor">#F8F9FA</item>
+        <item name="android:navigationBarColor">#F8F9FA</item>
+        <item name="android:windowLightStatusBar">true</item> <!-- Dark text on light status bar -->
+    </style>
+
+    <style name="Theme.FastNote" parent="Base.Theme.FastNote" />
+</resources>
