@@ -2,105 +2,85 @@ package com.fastnote.app
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
-import android.view.View
+import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import com.fastnote.app.databinding.ActivityLoginBinding
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.TextInputEditText
 import com.google.firebase.auth.FirebaseAuth
 
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityLoginBinding
     private lateinit var auth: FirebaseAuth
-    private var isSignUpMode = false
+    private var isSignUp = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-
-        binding = ActivityLoginBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.loginRoot) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+        setContentView(R.layout.activity_login)
 
         auth = FirebaseAuth.getInstance()
 
-        binding.tvToggleAuthMode.setOnClickListener {
-            isSignUpMode = !isSignUpMode
-            updateAuthModeUI()
+        val etEmail = findViewById<TextInputEditText>(R.id.etEmail)
+        val etPassword = findViewById<TextInputEditText>(R.id.etPassword)
+        val btnLogin = findViewById<MaterialButton>(R.id.btnLogin)
+        val tvSwitchAuth = findViewById<TextView>(R.id.tvSwitchAuth)
+        val tvHeaderTitle = findViewById<TextView>(R.id.tvHeaderTitle)
+        val btnThemeToggle = findViewById<MaterialButton>(R.id.btnThemeToggle)
+
+        btnThemeToggle.text = if (ThemeHelper.isDarkMode(this)) "Light Mode" else "Dark Mode"
+        btnThemeToggle.setOnClickListener {
+            ThemeHelper.toggleTheme(this)
         }
 
-        binding.btnAuthSubmit.setOnClickListener {
-            handleAuthSubmit()
-        }
-    }
-
-    private fun updateAuthModeUI() {
-        if (isSignUpMode) {
-            binding.tvAuthHeaderTitle.text = "Create FastNote Account"
-            binding.tvAuthHeaderSubtitle.text = "Sign up to save and sync your timed goals"
-            binding.btnAuthSubmit.text = "Sign Up"
-            binding.tvToggleAuthMode.text = "Already have an account? Log In"
-        } else {
-            binding.tvAuthHeaderTitle.text = "Sign In to FastNote"
-            binding.tvAuthHeaderSubtitle.text = "Access your synced notes & goal alarms"
-            binding.btnAuthSubmit.text = "Log In"
-            binding.tvToggleAuthMode.text = "Don't have an account? Create one"
-        }
-    }
-
-    private fun handleAuthSubmit() {
-        val email = binding.etEmail.text.toString().trim()
-        val password = binding.etPassword.text.toString().trim()
-
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            binding.etEmail.error = "Enter a valid email address"
-            return
-        }
-        if (password.length < 6) {
-            binding.etPassword.error = "Password must be at least 6 characters"
-            return
-        }
-
-        setLoading(true)
-
-        val authTask = if (isSignUpMode) {
-            auth.createUserWithEmailAndPassword(email, password)
-        } else {
-            auth.signInWithEmailAndPassword(email, password)
-        }
-
-        authTask.addOnCompleteListener(this) { task ->
-            setLoading(false)
-            if (task.isSuccessful) {
-                Toast.makeText(
-                    this,
-                    if (isSignUpMode) "Account created!" else "Welcome back!",
-                    Toast.LENGTH_SHORT
-                ).show()
-                startActivity(Intent(this, MainActivity::class.java))
-                finish()
+        tvSwitchAuth.setOnClickListener {
+            isSignUp = !isSignUp
+            if (isSignUp) {
+                tvHeaderTitle.text = "Create Your Account"
+                btnLogin.text = "Sign Up"
+                tvSwitchAuth.text = "Already have an account? Log In"
             } else {
-                Toast.makeText(
-                    this,
-                    task.exception?.localizedMessage ?: "Authentication failed",
-                    Toast.LENGTH_LONG
-                ).show()
+                tvHeaderTitle.text = "Sign In to FastNote"
+                btnLogin.text = "Log In"
+                tvSwitchAuth.text = "Don't have an account? Create one"
             }
         }
-    }
 
-    private fun setLoading(isLoading: Boolean) {
-        binding.authProgressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-        binding.btnAuthSubmit.isEnabled = !isLoading
-        binding.tvToggleAuthMode.isEnabled = !isLoading
+        btnLogin.setOnClickListener {
+            val email = etEmail.text.toString().trim()
+            val password = etPassword.text.toString().trim()
+
+            if (email.isEmpty()) {
+                etEmail.error = "Enter your email address"
+                etEmail.requestFocus()
+                return@setOnClickListener
+            }
+            if (password.length < 6) {
+                etPassword.error = "Minimum 6 characters required"
+                etPassword.requestFocus()
+                return@setOnClickListener
+            }
+
+            btnLogin.isEnabled = false
+
+            val authTask = if (isSignUp) {
+                auth.createUserWithEmailAndPassword(email, password)
+            } else {
+                auth.signInWithEmailAndPassword(email, password)
+            }
+
+            authTask.addOnCompleteListener(this) { task ->
+                btnLogin.isEnabled = true
+                if (task.isSuccessful) {
+                    startActivity(Intent(this, MainActivity::class.java))
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        task.exception?.localizedMessage ?: "Authentication failed",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
     }
 }

@@ -1,32 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="24dp">
+<LinearLayout android:background="@color/bg_card" android:layout_height="wrap_content" android:layout_width="match_parent" android:orientation="vertical" android:padding="24dp" xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="Create Timed Note / Goal"
-        android:textColor="#0F172A"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+    <TextView android:layout_height="wrap_content" android:layout_marginBottom="16dp" android:layout_width="wrap_content" android:text="Create Timed Note / Goal" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold"/>
 
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:hint="Goal or Note Title">
+        android:hint="Goal or Note Title"
+        android:textColorHint="@color/text_hint"
+        app:boxStrokeColor="@color/accent_blue"
+        app:hintTextColor="@color/accent_blue">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSheetTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textCapSentences" />
+            android:inputType="textCapSentences"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
@@ -34,22 +27,22 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
-        android:hint="Details or action steps...">
+        android:hint="Details or action steps..."
+        android:textColorHint="@color/text_hint"
+        app:boxStrokeColor="@color/accent_blue"
+        app:hintTextColor="@color/accent_blue">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/etSheetContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:inputType="textMultiLine"
-            android:minLines="3" />
+            android:minLines="3"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_hint" />
     </com.google.android.material.textfield.TextInputLayout>
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="20dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
+    <LinearLayout android:gravity="center_vertical" android:layout_height="wrap_content" android:layout_marginBottom="20dp" android:layout_width="match_parent" android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnPickAlarm"
@@ -57,17 +50,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Set Goal Alarm"
-            app:icon="@android:drawable/ic_lock_idle_alarm" />
+            android:textColor="@color/accent_blue"
+            app:icon="@android:drawable/ic_lock_idle_alarm"
+            app:iconTint="@color/accent_blue"
+            app:strokeColor="@color/accent_blue" />
 
-        <TextView
-            android:id="@+id/tvSelectedAlarm"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1"
-            android:text="No alarm set"
-            android:textColor="#64748B"
-            android:textSize="13sp" />
+        <TextView android:id="@+id/tvSelectedAlarm" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:layout_width="0dp" android:text="No alarm set" android:textColor="@color/text_secondary" android:textSize="13sp"/>
     </LinearLayout>
 
     <com.google.android.material.button.MaterialButton
@@ -75,6 +63,7 @@
         android:layout_width="match_parent"
         android:layout_height="54dp"
         android:text="Save Note &amp; Schedule"
+        android:textColor="#FFFFFF"
         app:backgroundTint="#4F46E5"
         app:cornerRadius="12dp" />
 

@@ -74,8 +74,12 @@ class MainActivity : AppCompatActivity() {
 
         binding.tvSubtitle.text = currentUser.email ?: "Your goals & timed reminders"
 
-        val database = FirebaseDatabase.getInstance()
-        dbRef = database.getReference("notes").child(currentUser.uid)
+        binding.btnThemeToggle.text = if (ThemeHelper.isDarkMode(this)) "Light" else "Dark"
+        binding.btnThemeToggle.setOnClickListener {
+            ThemeHelper.toggleTheme(this)
+        }
+
+        dbRef = FirebaseDatabase.getInstance().getReference("notes").child(currentUser.uid)
 
         noteAdapter = NoteAdapter(
             notes = notesList,
@@ -140,7 +144,6 @@ class MainActivity : AppCompatActivity() {
                         this,
                         { _, hour, minute ->
                             c.set(year, month, day, hour, minute, 0)
-
                             if (c.timeInMillis <= System.currentTimeMillis()) {
                                 Toast.makeText(this, "Cannot set alarm in the past.", Toast.LENGTH_SHORT).show()
                                 selectedAlarmMillis = null
@@ -174,7 +177,6 @@ class MainActivity : AppCompatActivity() {
             }
 
             val noteId = dbRef.push().key ?: return@setOnClickListener
-
             val note = Note(
                 id = noteId,
                 title = title,
@@ -225,8 +227,7 @@ class MainActivity : AppCompatActivity() {
         val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-            val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
-            startActivity(intent)
+            startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
             Toast.makeText(this, "Please grant Exact Alarm permission to schedule goals.", Toast.LENGTH_LONG).show()
             return
         }
